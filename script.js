@@ -93,3 +93,59 @@ function validateConfirmPassword() {
 
   return showError(confirmPasswordInput, confirmPasswordError, message);
 }
+
+// VALIDATING EVENTS 
+
+usernameInput.addEventListener('input', validateUsername);
+emailInput.addEventListener('input', validateEmail);
+passwordInput.addEventListener('input', () => {
+  validatePassword();
+
+// RE-CHECK MATCHING CONFIRMATION 
+  if (confirmPasswordInput.value !== '') {
+    validateConfirmPassword();
+  }
+});
+
+confirmPasswordInput.addEventListener('input', validateConfirmPassword);
+
+// FORM SUBMISSION
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();                                //<<<<<BRYAN EMPHASIZED THIS SEVERAL TIMES 
+  formStatus.textContent = '';
+
+// FINAL CHECK ON ALL FIELDS, SHOWING ALL ERROR AT ONCE IF THEY EXIST 
+  const checks = [
+    { input: usernameInput, valid: validateUsername() },
+    { input: emailInput, valid: validateEmail() },
+    { input: passwordInput, valid: validatePassword() },
+    { input: confirmPasswordInput, valid: validateConfirmPassword() }
+  ];
+
+// CHECK FOR FIRST INVALID INPUT AND FOCUS
+  const firstInvalid = checks.find((check) => !check.valid);
+  if (firstInvalid) {
+    firstInvalid.input.focus();
+    return;
+  }
+
+  // AFTER SUCCESSFUL VALIDATION, SAVE ONLY USERNAME
+  try {
+    localStorage.setItem('username', usernameInput.value.trim());
+  } catch (error) {
+    console.log('Could not save the username', error);
+  }
+
+  formStatus.textContent = 'Registration successful!';
+
+// RESET REFORM AND CLEAR ERROR STATES 
+  form.reset();
+  [usernameError, emailError, passwordError, confirmPasswordError].forEach((span) => {
+    span.textContent = '';
+  });
+  [usernameInput, emailInput, passwordInput, confirmPasswordInput].forEach((input) => {
+    input.setAttribute('aria-invalid', 'false');
+    input.setCustomValidity('');
+  });
+});
