@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>Interactive Registration Form</title>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+    <h1>Register</h1>
+    <form id="registrationForm" novalidate>
+      <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required minlength="3" aria-describedby="usernameError">
+        <span class="error-message" id="usernameError" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required
+               pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}"
+               aria-describedby="emailError">
+        <span class="error-message" id="emailError" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required minlength="8"
+               pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}" aria-describedby="passwordHint passwordError">
+        <small id="passwordHint">Password must be at least 8 characters long, include an uppercase letter, a lowercase letter, and a number.</small>
+        <span class="error-message" id="passwordError" aria-live="polite"></span>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required aria-describedby="confirmPasswordError">
+        <span class="error-message" id="confirmPasswordError" aria-live="polite"></span>
+      </div>
+      <button type="submit">Register</button>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </div>
+
+</body>
+</html>
